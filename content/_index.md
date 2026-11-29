@@ -17,7 +17,7 @@ chapter: false
 
 &emsp; **Major:** Artificial Intelligence (AI)
 
-&emsp; **Class:** AWS082025
+&emsp; **Class:** AITeamFPT
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
