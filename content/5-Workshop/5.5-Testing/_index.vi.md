@@ -18,6 +18,7 @@ pre: " <b> 5.5. </b> "
 | **Cơ chế DLQ** | Đổi `TABLE_NAME` sai và gọi Lambda bất đồng bộ | Sau 2 lần retry thất bại, message `RetriesExhausted` (`approximateInvokeCount: 3`) xuất hiện trong SQS DLQ |
 
 ![Gallery: ảnh APPROVED và REJECTED](/fcj-workshop/images/5-workshop/26-6-web-library-dark.jpg)
+*Hình: Thư viện ảnh hiển thị trạng thái APPROVED và REJECTED*
 
 {{% notice note %}}
 **Ví dụ về False Positive:** ảnh súng đồ chơi bằng gỗ bị Rekognition nhận diện là *Violence/Weapons* với độ tin cậy ~97%. Trong thực tế, có thể giảm tỉ lệ chặn nhầm bằng cách nâng `MIN_MODERATION_CONFIDENCE` theo từng danh mục hoặc bổ sung bước quản trị viên duyệt lại (appeal) các ảnh `REJECTED`.
@@ -26,6 +27,7 @@ pre: " <b> 5.5. </b> "
 Phép thử DLQ đồng thời kiểm chứng nguyên tắc **IAM Least Privilege**: thông báo lỗi lưu trong DLQ ghi rõ `AccessDeniedException … not authorized to perform: dynamodb:UpdateItem on resource: …table/khong-ton-tai`, chứng minh IAM role chỉ cho phép ghi vào đúng bảng `imageguard-images`.
 
 ![Message trong DLQ: RetriesExhausted](/fcj-workshop/images/5-workshop/15-2b-dlq-message-body.jpg)
+*Hình: Message trong SQS DLQ với trạng thái RetriesExhausted*
 
 ## Đối chiếu tiêu chí hoàn thành (Proposal mục 3.2)
 
@@ -72,12 +74,16 @@ Hai tỉ lệ độ chính xác trên được đo trên **12 ảnh** (gồm 2 �
 | Luồng đăng nhập OAuth | Bắt buộc dùng PKCE | ✅ URL xác thực chứa `code_challenge_method=S256` |
 
 ![API không có token trả 401](/fcj-workshop/images/5-workshop/27-1-api-no-token.jpg)
+*Hình: Gọi API không kèm token trả về 401 Unauthorized*
 
 ![Truy cập thẳng S3 web bị từ chối](/fcj-workshop/images/5-workshop/27-2-s3-web-direct-denied.jpg)
+*Hình: Truy cập trực tiếp S3 bucket web bị từ chối (403 AccessDenied)*
 
 ![Mở thẳng Object URL ảnh bị từ chối](/fcj-workshop/images/5-workshop/27-3-s3-image-direct-denied.jpg)
+*Hình: Mở thẳng Object URL của ảnh trên S3 bị chặn bởi Block Public Access*
 
 ![HTTP chuyển HTTPS và presigned URL hết hạn](/fcj-workshop/images/5-workshop/27-4-https-redirect-presigned-expired.jpg)
+*Hình: Tự động chuyển hướng HTTP sang HTTPS và từ chối Presigned URL sau khi hết hạn*
 
 Giao diện web được CloudFront phân phối từ edge location **SGN (TP.HCM)**, giúp tốc độ tải trang tại Việt Nam nhanh dù backend triển khai tại `us-east-1`.
 
@@ -118,8 +124,10 @@ Chạy script [`error_test.sh`](/fcj-workshop/code/imageguard/scripts/error_test
 - **Khắc phục:** Tắt mã hóa trên SNS topic (nội dung email chỉ gồm `userId`/`imageId`, không đính kèm ảnh hay link ảnh) → lịch sử Alarm chuyển sang *"Successfully executed action"*. Nếu bắt buộc phải mã hóa, cần dùng Customer Managed KMS Key (~1 USD/tháng) có key policy cấp quyền cho `cloudwatch.amazonaws.com`.
 
 ![Failed to execute action](/fcj-workshop/images/5-workshop/28-3a-bug-sns-kms-failed.jpg)
+*Hình: Lịch sử Alarm báo "Failed to execute action" khi SNS bật KMS mặc định*
 
 ![Successfully executed action sau khi sửa](/fcj-workshop/images/5-workshop/28-3b-fix-sns-alarm-success.jpg)
+*Hình: Lịch sử Alarm báo "Successfully executed action" sau khi tắt mã hóa SNS*
 
 ### 4. Khác biệt giao diện AWS Console mới
 - Trong Lambda Console mới, mục chọn role nằm ở **Custom settings → Additional settings → Custom execution role**.

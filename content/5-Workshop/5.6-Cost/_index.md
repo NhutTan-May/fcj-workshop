@@ -22,6 +22,7 @@ Cost modeling was built using the **AWS Pricing Calculator**: [view estimate](ht
 | **Total** | | **USD 8.37/month** (≈ USD 100/year) |
 
 ![AWS Pricing Calculator](/fcj-workshop/images/5-workshop/29-1-pricing-calculator-summary.jpg)
+*Figure: ImageGuard monthly cost breakdown in AWS Pricing Calculator*
 
 **Actual workshop spend:** under 300 test images incurred only **USD 0.30–0.60** in Rekognition charges, while all remaining services stayed within the AWS Free Tier.
 

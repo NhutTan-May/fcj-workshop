@@ -8,18 +8,28 @@ pre: " <b> 5.8. </b> "
 
 **Live Production URL:** <https://d2tm9q0ah83pvf.cloudfront.net/>
 
-**Demo Video Link:** `[paste YouTube / Google Drive link after recording]`
+**Demo Video (2 minutes):** <https://nhuttan-may.github.io/fcj-workshop/videos/imageguard-demo.mp4>
 
-## Walkthrough Script (5–7 Minutes)
+<video controls preload="metadata" width="100%" style="max-width:960px;border-radius:8px">
+  <source src="/fcj-workshop/videos/imageguard-demo.mp4" type="video/mp4">
+  Your browser cannot play the embedded video; please open the MP4 link above.
+</video>
 
-| Timestamp | Demonstration Segment |
+## Video Walkthrough Breakdown
+
+| Timestamp | Demonstration Step |
 |---|---|
-| `0:00` | Problem statement and ImageGuard architecture overview (Section 5.3) |
-| `1:00` | Open the CloudFront web URL → sign up / sign in via Cognito Managed Login |
-| `2:00` | Upload a beer bottle image → switches to **APPROVED** within seconds with detected labels |
-| `2:45` | Upload a handgun photo → flagged **REJECTED**; show the SNS alert email and highlight the two edge cases from Section 5.5 (wooden toy gun false positive and missed smoking photo) |
-| `3:30` | Inspect DynamoDB item showing `userId = sub`, `moderationLabels`, and `labels` |
-| `4:00` | Walk through the CloudWatch Dashboard (`APPROVED`/`REJECTED` counts, processing latency, alarm status) |
-| `4:45` | Security checks: unauthenticated API call → `401`; direct S3 access → `403 AccessDenied` |
-| `5:30` | Review AWS Pricing Calculator breakdown (~USD 8.37/month) |
-| `6:00` | Wrap-up and future improvements (admin review queue for `REJECTED` images, AWS WAF, Presigned POST size enforcement) |
+| `0:00` | ImageGuard landing page served through CloudFront (English UI) |
+| `0:04` | Redirect to Cognito Managed Login and sign up with a new email and compliant password |
+| `0:40` | Enter the email verification code from Cognito to activate the account |
+| `0:52` | Redirect back after sign-in showing dashboard statistics, upload box, and an empty gallery |
+| `1:00` | Select motorbike photo `xe.jpg` and upload directly to S3 via Presigned URL |
+| `1:20` | Within seconds, status updates to **APPROVED** with labels (`Machine`, `Wheel`, `Motorcycle`, `Transportation`, `Vehicle`, `Scooter`) and toast notification |
+| `1:28` | Upload knife photo `dao.jpg`; gallery temporarily shows *"Moderating…"* |
+| `1:40` | Status switches to **REJECTED** under category **Violence**; blocked image remains hidden |
+| `1:44` | Open Gmail to confirm the SNS alert containing `userId`, `imageId`, `s3Key`, and `blockedCategories` |
+| `1:52` | Return to the web app: stats update to 2 images (1 approved, 1 blocked) with ~3s average turnaround |
+
+> **Security note:** The SNS unsubscribe link inside the alert email is blurred in the recording because anyone holding that link could unsubscribe the administrator from future alerts.
+
+Details outside this 2-minute walkthrough are documented with screenshots in the corresponding sections: architecture and design rationale ([5.3](../5.3-architecture/)), step-by-step provisioning ([5.4](../5.4-lab-guide/)), DynamoDB records, CloudWatch monitoring, security & error-case verification ([5.5](../5.5-testing/)), cost analysis ([5.6](../5.6-cost/)), and clean-up ([5.7](../5.7-cleanup/)).

@@ -22,6 +22,7 @@ Bảng dự toán được lập bằng **AWS Pricing Calculator**: [xem chi ti�
 | **Tổng cộng** | | **8,37 USD/tháng** (≈ 100 USD/năm) |
 
 ![AWS Pricing Calculator](/fcj-workshop/images/5-workshop/29-1-pricing-calculator-summary.jpg)
+*Hình: Bảng dự toán chi phí ImageGuard trên AWS Pricing Calculator*
 
 **Chi phí thực tế khi chạy workshop:** với dưới 300 ảnh thử nghiệm, chi phí Rekognition chỉ khoảng **0,30 – 0,60 USD**, toàn bộ các dịch vụ còn lại đều nằm gọn trong Free Tier.
 

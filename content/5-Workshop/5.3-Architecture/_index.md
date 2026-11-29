@@ -7,6 +7,7 @@ pre: " <b> 5.3. </b> "
 ---
 
 ![ImageGuard Architecture Diagram](/fcj-workshop/images/2-proposal/imageguard-architecture.drawio.png)
+*Figure: End-to-end ImageGuard architecture on AWS Serverless*
 
 The diagram is organized into five logical groups: **Frontend**, **Authentication & API**, **Compute**, **Storage & AI**, and **Notification & Monitoring**. Amazon CloudFront sits outside the AWS Region box because it is a global edge service. Arrow colors distinguish data flows: **blue** (image upload), **green** (image retrieval), **orange** (AI analysis), **dashed grey** (monitoring), and **dashed red** (IAM permissions), with every arrow drawn in the **request** direction.
 

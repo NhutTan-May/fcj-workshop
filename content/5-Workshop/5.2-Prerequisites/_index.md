@@ -18,6 +18,7 @@ pre: " <b> 5.2. </b> "
 | `imageguard-dev-2` | `AmazonCognitoPowerUser`, `AmazonAPIGatewayAdministrator`, `CloudFrontFullAccess` |
 
 ![IAM group policies configuration](/fcj-workshop/images/5-workshop/0-1-iam-group-policies.png)
+*Figure: IAM group configured with the required workshop managed policies*
 
 {{% notice warning %}}
 `IAMFullAccess` permits privilege escalation. It is acceptable in this sandboxed workshop so you can create dedicated Lambda execution roles; in production environments, constrain it using an **IAM Permission Boundary**.

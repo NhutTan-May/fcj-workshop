@@ -7,6 +7,7 @@ pre: " <b> 5.3. </b> "
 ---
 
 ![Sơ đồ kiến trúc ImageGuard](/fcj-workshop/images/2-proposal/imageguard-architecture.drawio.png)
+*Hình: Sơ đồ kiến trúc tổng thể ImageGuard trên AWS Serverless*
 
 Sơ đồ được chia thành 5 nhóm chức năng: **Frontend**, **Authentication & API**, **Compute**, **Storage & AI**, và **Notification & Monitoring**. Amazon CloudFront đặt ngoài khung Region vì là dịch vụ toàn cầu (global). Màu mũi tên phân biệt từng luồng xử lý: **xanh dương** (tải ảnh lên), **xanh lá** (xem ảnh), **cam** (phân tích AI), **xám nét đứt** (giám sát) và **đỏ nét đứt** (phân quyền IAM), tất cả vẽ theo chiều **gửi yêu cầu** (request).
 

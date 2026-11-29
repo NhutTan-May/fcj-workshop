@@ -9,7 +9,7 @@ pre: " <b> 2. </b> "
 # ImageGuard – Automated AI Image Moderation and Labeling on AWS Serverless
 
 {{% notice info %}}
-**Status:** Proposal v2.0.
+**Status:** Deployed and tested on AWS (`us-east-1`).
 {{% /notice %}}
 
 ## 1. Overview
@@ -111,6 +111,7 @@ Numbers align with Figure 1 above.
 | 10 | User → API Gateway | Frontend requests `GET /images` with the JWT token |
 | 10a | API Gateway → Lambda `get-images` | Invokes the query Lambda |
 | 10b | `get-images` → DynamoDB | Queries **strictly by `userId` extracted from the JWT `sub` claim**, sorted newest-first, and generates short-lived presigned GET URLs for `APPROVED` images |
+| 10c | User → S3 `imageguard-images` | Browser loads approved images directly from S3 using the 5-minute presigned GET URL; blocked images receive no URL and are never displayed |
 | 11 | 3 Lambdas → CloudWatch | Emits structured logs and Embedded Metric Format (EMF) custom metrics |
 | 12 | CloudWatch → SNS | Triggers email alerts on Lambda errors, non-empty DLQ, or API 5xx spikes |
 | — | IAM → 3 Lambdas | Attaches a separate least-privilege **IAM execution role** to each Lambda (Section 4.3) |
@@ -149,27 +150,19 @@ The original concept relied on **Amazon Bedrock** for document/invoice analysis,
 
 Internship period: 14/09/2026 – 14/12/2026. Workshop submission deadline: **30/11/2026** (per FCAJ schedule).
 
-### 5.1. Team Roles
+Every member is expected to understand and explain the end-to-end architecture, not just their assigned component.
 
-| Member | Primary Responsibilities |
-|---|---|
-| Member A | Team lead, system integration, IAM & security architecture |
-| Member B | `process-image` Lambda, Rekognition integration, test dataset & accuracy evaluation |
-| Member C | Cognito, API Gateway, `presign-upload` and `get-images` Lambdas |
-| Member D | Static web UI, S3 + CloudFront (OAC) |
-| Member E | CloudWatch, SNS, DLQ, cost estimation, clean-up guide |
-
-*Every member is expected to understand and explain the end-to-end architecture, not just their assigned component.*
-
-### 5.2. Weekly Timeline
+### 5.1. Weekly Timeline
 
 | Week | Dates | Activities | Deliverables |
 |---|---|---|---|
-| Week 7 | 26/10 – 01/11 | Finalize topic, author Proposal v1.0; test Bedrock and discover zero quota | Proposal v1.0, incident log |
-| Week 8 | 02/11 – 08/11 | Quota request rejected; pivot to Rekognition, author Proposal v2.0; build S3, DynamoDB, IAM roles, `process-image` + S3 Event | Proposal v2.0, working processing pipeline |
-| Week 9 | 09/11 – 15/11 | Cognito, API Gateway, API Lambdas; static frontend + CloudFront; CloudWatch metrics/alarms/dashboard, SNS, DLQ; testing; Pricing Calculator; demo recording | End-to-end demo, video, cost estimate |
-| Week 10 | 16/11 – 19/11 | Author bilingual `5-Workshop` docs (lab guide, testing, clean-up), capture screenshots, polish diagrams, peer review | **Workshop submission 19/11** |
-| Week 10–12 | 20/11 – 14/12 | Address mentor feedback, finalize blogs and worklogs, clean up resources | Final internship report |
+| Week 7 | 26/10 – 01/11 | Select initial topic (SmartDoc), draft first Proposal, set up report site | SmartDoc Proposal |
+| Week 8 | 02/11 – 08/11 | Test Amazon Nova Lite on Bedrock: zero quota, increase request rejected | Incident log, pivot required |
+| Week 9 | 09/11 – 15/11 | Validate Amazon Rekognition, pivot to ImageGuard, rewrite Proposal, draw architecture diagram | ImageGuard Proposal, architecture diagram |
+| Week 10 | 16/11 – 22/11 | Deploy Steps 1–4 on AWS (S3, DynamoDB, SNS, SQS, IAM, 3 Lambdas, Cognito, API Gateway, CloudFront, CloudWatch), estimate costs, author bilingual 5-Workshop | Working end-to-end system, initial Workshop |
+| Week 11 | 23/11 – 29/11 | Run security, 12-image batch, and error-case tests; enable PITR; upgrade web UI; expand section 5 rationale; prepare team submission files (`.md`, `.xml`); record demo video | Team submission files, demo video |
+| Week 12 | 30/11 – 06/12 | **Submit Workshop (deadline 30/11/2026)**; apply mentor feedback if needed; clean up AWS resources per Section 5.7 post-grading | Approved Workshop, zero ongoing cost |
+| Post-Week 12 | 07/12 – 14/12 | Finalize full internship report; internship concludes on 14/12/2026 | Final internship report |
 
 ## 6. Cost Estimation
 

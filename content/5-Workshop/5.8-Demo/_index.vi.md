@@ -8,18 +8,28 @@ pre: " <b> 5.8. </b> "
 
 **Sản phẩm đang chạy (Production):** <https://d2tm9q0ah83pvf.cloudfront.net/>
 
-**Link Video Demo:** `[dán link YouTube / Google Drive sau khi quay]`
+**Video demo (2 phút):** <https://nhuttan-may.github.io/fcj-workshop/videos/imageguard-demo.mp4>
 
-## Kịch bản trình bày (5–7 phút)
+<video controls preload="metadata" width="100%" style="max-width:960px;border-radius:8px">
+  <source src="/fcj-workshop/videos/imageguard-demo.mp4" type="video/mp4">
+  Trình duyệt không phát được video, vui lòng mở link MP4 ở trên.
+</video>
 
-| Mốc thời gian | Nội dung demo |
+## Nội dung trình bày trong video
+
+| Mốc thời gian | Diễn biến demo |
 |---|---|
-| `0:00` | Giới thiệu bài toán thực tế và sơ đồ kiến trúc ImageGuard (mục 5.3) |
-| `1:00` | Mở giao diện web qua CloudFront → đăng ký / đăng nhập bằng Cognito Managed Login |
-| `2:00` | Tải ảnh chai bia → hệ thống xử lý sau vài giây, trả về **APPROVED** kèm các nhãn mô tả |
-| `2:45` | Tải ảnh súng ngắn → trả về **REJECTED**, mở hộp thư kiểm tra email cảnh báo SNS; đồng thời nhắc lại 2 ca AI nhận diện sai ở mục 5.5 (súng gỗ đồ chơi bị chặn nhầm và ảnh hút thuốc bị bỏ sót) |
-| `3:30` | Kiểm tra bảng DynamoDB: cho thấy `userId` lưu theo `sub`, cùng `moderationLabels` và `labels` |
-| `4:00` | Mở CloudWatch Dashboard: xem số lượng ảnh APPROVED/REJECTED, thời gian xử lý và trạng thái Alarm |
-| `4:45` | Kiểm chứng bảo mật: gọi API không có token → `401`; mở trực tiếp S3 Object URL → `403 AccessDenied` |
-| `5:30` | Trình bày bảng dự toán chi phí trên AWS Pricing Calculator (~8,37 USD/tháng) |
-| `6:00` | Tổng kết kết quả và đề xuất hướng phát triển (trang admin duyệt lại ảnh REJECTED, tích hợp AWS WAF, dùng Presigned POST để giới hạn dung lượng upload) |
+| `0:00` | Mở trang chủ ImageGuard qua CloudFront (giao diện tiếng Anh) |
+| `0:04` | Chuyển hướng sang Cognito Managed Login, đăng ký tài khoản mới bằng email với mật khẩu đạt chuẩn |
+| `0:40` | Nhập mã xác nhận từ email để kích hoạt tài khoản |
+| `0:52` | Đăng nhập thành công, quay lại giao diện web gồm bảng thống kê, khung tải ảnh và thư viện trống |
+| `1:00` | Chọn ảnh xe máy `xe.jpg` và tải thẳng lên S3 qua Presigned URL |
+| `1:20` | Sau vài giây ảnh chuyển **APPROVED**, hiển thị các nhãn (`Machine`, `Wheel`, `Motorcycle`, `Transportation`, `Vehicle`, `Scooter`) cùng thông báo nổi |
+| `1:28` | Tải tiếp ảnh con dao `dao.jpg`; thư viện hiển thị trạng thái *"Đang kiểm duyệt…"* |
+| `1:40` | Ảnh chuyển **REJECTED** thuộc danh mục **Violence**; hệ thống không hiển thị ảnh vi phạm |
+| `1:44` | Mở Gmail kiểm tra email cảnh báo từ Amazon SNS gồm `userId`, `imageId`, `s3Key` và `blockedCategories` |
+| `1:52` | Quay lại ứng dụng web: thống kê cập nhật 2 ảnh (1 đã duyệt, 1 bị chặn), thời gian hoàn tất trung bình ~3 giây |
+
+> **Lưu ý bảo mật:** Đường dẫn hủy đăng ký (unsubscribe) của SNS trong ảnh/video email đã được làm mờ để tránh người lạ dùng link đó tắt thông báo cảnh báo của quản trị viên.
+
+Các nội dung không xuất hiện trong video 2 phút đã được trình bày chi tiết bằng văn bản và ảnh chụp tại các mục tương ứng: kiến trúc & giải thích thiết kế ([5.3](../5.3-architecture/)), cấu hình từng dịch vụ ([5.4](../5.4-lab-guide/)), dữ liệu DynamoDB, CloudWatch, kiểm thử bảo mật & kịch bản lỗi ([5.5](../5.5-testing/)), chi phí ([5.6](../5.6-cost/)) và dọn dẹp tài nguyên ([5.7](../5.7-cleanup/)).

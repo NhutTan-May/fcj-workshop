@@ -18,6 +18,7 @@ pre: " <b> 5.5. </b> "
 | **DLQ recovery path** | Misconfigure `TABLE_NAME` and invoke asynchronously | After 2 retries fail, SQS DLQ receives a `RetriesExhausted` payload (`approximateInvokeCount: 3`) |
 
 ![Gallery: APPROVED and REJECTED images](/fcj-workshop/images/5-workshop/26-6-web-library-dark.jpg)
+*Figure: Gallery view showing APPROVED and REJECTED image statuses*
 
 {{% notice note %}}
 **False-positive observation:** the wooden toy gun triggered *Violence/Weapons* at ~97% confidence. In production, false positives can be tuned by raising per-category `MIN_MODERATION_CONFIDENCE` thresholds or introducing a human review workflow for `REJECTED` items.
@@ -26,6 +27,7 @@ pre: " <b> 5.5. </b> "
 The DLQ experiment also validated **IAM Least Privilege**: the captured failure payload reported `AccessDeniedException … not authorized to perform: dynamodb:UpdateItem on resource: …table/khong-ton-tai`, confirming IAM blocks writes to any table other than `imageguard-images`.
 
 ![DLQ message: RetriesExhausted](/fcj-workshop/images/5-workshop/15-2b-dlq-message-body.jpg)
+*Figure: SQS DLQ payload showing RetriesExhausted*
 
 ## Success Criteria Verification (Proposal Section 3.2)
 
@@ -72,12 +74,16 @@ Both accuracy metrics were measured across **12 images** (2 initial sample photo
 | OAuth login flow | PKCE enforced | ✅ Authorization URL includes `code_challenge_method=S256` |
 
 ![API without a token returns 401](/fcj-workshop/images/5-workshop/27-1-api-no-token.jpg)
+*Figure: Unauthenticated API call returns 401 Unauthorized*
 
 ![Direct S3 web access is denied](/fcj-workshop/images/5-workshop/27-2-s3-web-direct-denied.jpg)
+*Figure: Direct access to the web S3 bucket returns 403 AccessDenied*
 
 ![Direct image Object URL is denied](/fcj-workshop/images/5-workshop/27-3-s3-image-direct-denied.jpg)
+*Figure: Direct image Object URL access is blocked by S3 Block Public Access*
 
 ![HTTP to HTTPS redirect and expired presigned URL](/fcj-workshop/images/5-workshop/27-4-https-redirect-presigned-expired.jpg)
+*Figure: Automatic HTTP-to-HTTPS redirect and expired presigned URL rejection*
 
 Static assets are served from CloudFront's **SGN (Ho Chi Minh City)** edge location, keeping frontend load times fast for Vietnamese users despite the backend residing in `us-east-1`.
 
@@ -118,8 +124,10 @@ Executed [`error_test.sh`](/fcj-workshop/code/imageguard/scripts/error_test.sh) 
 - **Fix:** Disable encryption on `imageguard-alerts` (notifications only include `userId` and `imageId`, never images or links), restoring *"Successfully executed action"*. If encryption is required by policy, attach a Customer Managed Key (~USD 1/month) granting access to `cloudwatch.amazonaws.com`.
 
 ![Failed to execute action](/fcj-workshop/images/5-workshop/28-3a-bug-sns-kms-failed.jpg)
+*Figure: Alarm history reporting "Failed to execute action" with default SNS KMS encryption*
 
 ![Successfully executed action after the fix](/fcj-workshop/images/5-workshop/28-3b-fix-sns-alarm-success.jpg)
+*Figure: Alarm history reporting "Successfully executed action" after disabling SNS encryption*
 
 ### 4. Updated AWS Console Navigation Differences
 - In the updated Lambda Console, execution role selection appears under **Custom settings → Additional settings → Custom execution role**.

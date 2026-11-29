@@ -9,7 +9,7 @@ pre: " <b> 2. </b> "
 # ImageGuard – Kiểm duyệt và gắn nhãn ảnh tự động bằng AI trên AWS Serverless
 
 {{% notice info %}}
-**Trạng thái:** Bản đề xuất v2.0.
+**Trạng thái:** Đã triển khai và kiểm thử trên AWS (`us-east-1`).
 {{% /notice %}}
 
 ## 1. Tổng quan
@@ -111,6 +111,7 @@ Số thứ tự trong bảng trùng với số trên các mũi tên ở Hình 1.
 | 10 | User → API Gateway | Web gọi `GET /images` kèm token (dùng chung đường mũi tên với bước 3) |
 | 10a | API Gateway → Lambda `get-images` | API Gateway gọi Lambda đọc kết quả |
 | 10b | `get-images` → DynamoDB | Truy vấn **chỉ theo `userId` lấy từ claim `sub` của token**, sắp xếp ảnh mới nhất trước; ảnh **APPROVED** được hiển thị qua Presigned URL GET ngắn hạn, không public |
+| 10c | User → S3 `imageguard-images` | Trình duyệt tải ảnh đã duyệt trực tiếp từ S3 bằng Presigned GET URL (5 phút); ảnh bị chặn không có URL nên không bao giờ hiển thị |
 | 11 | 3 Lambda → CloudWatch | Ghi log và metric (Embedded Metric Format) |
 | 12 | CloudWatch → SNS | Alarm (lỗi Lambda, DLQ có message, API 5xx…) gửi email qua SNS |
 | — | IAM → 3 Lambda | Mỗi Lambda có một **IAM execution role** riêng theo Least Privilege (mục 4.3) |
@@ -149,27 +150,19 @@ Phương án ban đầu dùng **Amazon Bedrock** để xử lý hóa đơn. Khi 
 
 Thời gian thực tập: 14/09/2026 – 14/12/2026. Hạn nộp Workshop: **30/11/2026** (theo thông báo của FCAJ).
 
-### 5.1. Phân công vai trò
+Mỗi thành viên phải hiểu toàn bộ kiến trúc và tự giải thích được tất cả các phần, không chỉ phần mình phụ trách.
 
-| Thành viên | Vai trò chính |
-|---|---|
-| Thành viên A | Trưởng nhóm, tích hợp hệ thống, IAM & bảo mật |
-| Thành viên B | Lambda `process-image`, tích hợp Rekognition, bộ ảnh thử nghiệm và đánh giá độ chính xác |
-| Thành viên C | Cognito, API Gateway, Lambda `presign-upload` và `get-images` |
-| Thành viên D | Giao diện web tĩnh, S3 + CloudFront (OAC) |
-| Thành viên E | CloudWatch, SNS, DLQ, dự toán chi phí, hướng dẫn Clean-up |
-
-*Mỗi thành viên phải hiểu toàn bộ kiến trúc và tự giải thích được tất cả các phần, không chỉ phần mình phụ trách.*
-
-### 5.2. Timeline theo tuần
+### 5.1. Timeline theo tuần
 
 | Tuần thực tập | Thời gian | Công việc | Đầu ra |
 |---|---|---|---|
-| Week 7 | 26/10 – 01/11 | Chốt đề tài, viết Proposal v1.0; thử Bedrock, phát hiện quota bằng 0 | Proposal v1.0, ghi nhận sự cố |
-| Week 8 | 02/11 – 08/11 | Xin tăng quota (bị từ chối); đổi sang Rekognition, viết Proposal v2.0; tạo S3, DynamoDB, IAM Role; viết Lambda `process-image` + S3 Event | Proposal v2.0, pipeline xử lý ảnh chạy được |
-| Week 9 | 09/11 – 15/11 | Cognito, API Gateway, 2 Lambda API; web tĩnh + CloudFront; CloudWatch metrics/alarms/dashboard, SNS, DLQ; kiểm thử; AWS Pricing Calculator; quay video demo | Demo end-to-end, video, bảng chi phí |
-| Week 10 | 16/11 – 19/11 | Viết mục 5-Workshop song ngữ (step-by-step, testing, clean-up), chụp screenshot, hoàn thiện sơ đồ kiến trúc, rà soát chéo | **Nộp workshop 19/11** |
-| Week 10–12 | 20/11 – 14/12 | Sửa theo góp ý mentor, hoàn thiện blog và worklog, dọn tài nguyên | Báo cáo hoàn chỉnh |
+| Week 7 | 26/10 – 01/11 | Chốt hướng đề tài đầu tiên (SmartDoc), viết Proposal đầu tiên, dựng website báo cáo | Proposal SmartDoc |
+| Week 8 | 02/11 – 08/11 | Thử Amazon Nova Lite trên Bedrock: quota bằng 0, yêu cầu tăng quota bị từ chối | Ghi nhận sự cố, cần đổi hướng |
+| Week 9 | 09/11 – 15/11 | Thử nghiệm Amazon Rekognition, chuyển đề tài sang ImageGuard, viết lại Proposal và vẽ sơ đồ kiến trúc | Proposal ImageGuard, sơ đồ kiến trúc |
+| Week 10 | 16/11 – 22/11 | Triển khai Step 1–4 trên AWS (S3, DynamoDB, SNS, SQS, IAM, 3 Lambda, Cognito, API Gateway, CloudFront, CloudWatch), dự toán chi phí, viết mục 5-Workshop song ngữ | Hệ thống chạy end-to-end, bản nháp Workshop |
+| Week 11 | 23/11 – 29/11 | Kiểm thử (bảo mật, batch 12 ảnh, kịch bản lỗi), bật PITR, nâng cấp giao diện web, hoàn thiện giải thích mục 5, chuẩn bị bộ file nhóm (summary `.md`, architecture `.xml`), quay video demo | Bộ file nộp nhóm, video demo |
+| Week 12 | 30/11 – 06/12 | **Nộp Workshop (hạn 30/11/2026)**; chỉnh sửa theo góp ý mentor (nếu có); sau khi chấm xong, dọn dẹp tài nguyên AWS theo mục 5.7 | Workshop được duyệt, không phát sinh chi phí |
+| Sau tuần 12 | 07/12 – 14/12 | Hoàn thiện toàn bộ báo cáo thực tập; kết thúc kỳ thực tập ngày 14/12/2026 | Báo cáo hoàn chỉnh |
 
 ## 6. Dự toán chi phí (Cost Estimation)
 
