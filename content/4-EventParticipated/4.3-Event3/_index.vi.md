@@ -100,5 +100,6 @@ Tham gia **AWS Student Community Day Vietnam 2026** vào sáng thứ Bảy ngày
 #### Một số hình ảnh khi tham gia sự kiện
 - ![Hình ảnh tham gia sự kiện AWS Student Community Day Vietnam 2026 tại Bitexco Financial Tower](/fcj-workshop/images/4-Events/Event03.jpg)
 - ![Hình ảnh lưu niệm tại sự kiện AWS Student Community Day Vietnam 2026 tại Bitexco Financial Tower](/fcj-workshop/images/4-Events/Event03.1.jpg)
+- ![Hoạt động giao lưu minigame vòng quay tại sự kiện AWS Student Community Day Vietnam 2026](/fcj-workshop/images/4-Events/Event03.2.jpg)
 
 > Tổng thể, **AWS Student Community Day Vietnam 2026** là một điểm nhấn ý nghĩa trong hành trình thực tập, vừa giúp củng cố tư duy bảo mật đám mây doanh nghiệp, vừa kết nối tôi sâu hơn với mạng lưới sinh viên và cộng đồng AWS trẻ đầy nhiệt huyết tại TP.HCM.

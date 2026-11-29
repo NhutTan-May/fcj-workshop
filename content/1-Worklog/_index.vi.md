@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 
 
-Chương trình được hoàn thành trong vòng **12 tuần** (tương đương 3 tháng thực tập, từ ngày **14/09/2026** đến ngày **04/12/2026**). Trong suốt thời gian này, tôi đã từng bước tiếp cận từ các kiến thức nền tảng về điện toán đám mây, mạng ảo, lưu trữ, cơ sở dữ liệu cho đến các chủ đề nâng cao như tự động hóa vận hành, bảo mật, container, kiến trúc serverless, xử lý dữ liệu lớn (Data Lake) và các dịch vụ trí tuệ nhân tạo (AI/ML) trên nền tảng AWS.
+Chương trình được hoàn thành trong vòng **12 tuần** (tương đương 3 tháng thực tập, từ ngày **14/09/2026** đến ngày **14/12/2026**). Trong suốt thời gian này, tôi đã từng bước tiếp cận từ các kiến thức nền tảng về điện toán đám mây, mạng ảo, lưu trữ, cơ sở dữ liệu cho đến các chủ đề nâng cao như tự động hóa vận hành, bảo mật, container, kiến trúc serverless, xử lý dữ liệu lớn (Data Lake) và các dịch vụ trí tuệ nhân tạo (AI/ML) trên nền tảng AWS.
 
 Nội dung chi tiết các công việc và kết quả đạt được qua từng tuần được trình bày cụ thể như sau:
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-The program was completed over **12 weeks** (equivalent to a 3-month internship, from **14/09/2026** to **04/12/2026**). During this time, I gradually progressed from foundational concepts in cloud computing, virtual networking, storage, and databases to advanced topics including operations automation, security, containers, serverless architecture, Data Lake analytics, and Artificial Intelligence / Machine Learning (AI/ML) services on AWS.
+The program was completed over **12 weeks** (equivalent to a 3-month internship, from **14/09/2026** to **14/12/2026**). During this time, I gradually progressed from foundational concepts in cloud computing, virtual networking, storage, and databases to advanced topics including operations automation, security, containers, serverless architecture, Data Lake analytics, and Artificial Intelligence / Machine Learning (AI/ML) services on AWS.
 
 The detailed tasks and achievements for each week are presented below:
 
